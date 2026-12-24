@@ -1,0 +1,23 @@
+{
+  "folders": [
+    {
+      "name": "ArsipApp (Mobile)",
+      "path": "ArsipApp"
+    },
+    {
+      "name": "ArsipWeb (Web Admin)",
+      "path": "ArsipWeb"
+    },
+    {
+      "name": "Supabase (SQL)",
+      "path": "supabase"
+    }
+  ],
+  "settings": {
+    "files.exclude": {
+      "**/.expo": true,
+      "**/node_modules": true,
+      "**/dist": true
+    }
+  }
+}

@@ -1,50 +1,75 @@
-# Welcome to your Expo app 👋
+# ARSIP UNIMUS — Sistem Pengarsipan Inventaris Digital
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Struktur proyek telah dipisahkan antara **Web Admin**, **Mobile App**, dan **Supabase SQL** mengikuti pola struktur terpisah seperti contoh `Sipeta`:
 
-## Get started
-
-1. Install dependencies
-
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```text
+magang54/
+├── ArsipApp/              # Mobile App (Expo Router) — Admin, Mahasiswa, Dosen
+├── ArsipWeb/              # Web Admin (React + Vite) — Khusus Admin
+├── supabase/              # Skema SQL, seed data, dan RLS / Storage policies
+├── Arsip.code-workspace   # Buka file ini untuk membuka semuanya dalam 1 jendela
+└── README.md
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+> **Membuka semua proyek dalam 1 jendela:** Di VS Code / Antigravity, pilih **File → Open Workspace from File…** lalu buka `Arsip.code-workspace` (atau langsung **File → Open Folder…** pada folder `magang54`).
 
-## Learn more
+---
 
-To learn more about developing your project with Expo, look at the following resources:
+## 1. Setup Database & Storage (`supabase/`)
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+Jalankan file SQL berikut di **Supabase SQL Editor** secara berurutan:
+1. `supabase/schema.sql` — memastikan kolom tabel `arsip` lengkap serta membuat tabel opsional `kategori_master` dan `lokasi_rak`.
+2. `supabase/policies.sql` — mengaktifkan Row Level Security (RLS) dan policy bucket Storage `arsip-pdf` (baca untuk user login, kelola penuh khusus Admin UID).
+3. `supabase/seed.sql` *(opsional)* — mengisi contoh data awal inventaris.
 
-## Join the community
+---
 
-Join our community of developers creating universal apps.
+## 2. Menjalankan Mobile App (`ArsipApp/`)
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Aktor: **Admin (Email), Mahasiswa (NIM), Dosen (NIDN)**
+
+```powershell
+cd ArsipApp
+npm install
+npx expo start
+```
+
+Variabel environment di `ArsipApp/.env`:
+```env
+EXPO_PUBLIC_SUPABASE_URL=...
+EXPO_PUBLIC_SUPABASE_ANON_KEY=...
+```
+
+---
+
+## 3. Menjalankan Web Admin (`ArsipWeb/`)
+
+Aktor: **Hanya Admin** (tervalidasi `ADMIN_UID` saat login dan pengecekan sesi)
+
+```powershell
+cd ArsipWeb
+# Buat file .env dengan nilai URL & ANON_KEY Supabase yang sama
+npm install
+npm run dev
+```
+
+Variabel environment di `ArsipWeb/.env`:
+```env
+VITE_SUPABASE_URL=...
+VITE_SUPABASE_ANON_KEY=...
+```
+
+Build produksi Web Admin:
+```powershell
+npm run build
+```
+
+---
+
+## 4. Perbaikan Utama Dibanding Proyek Lama
+
+1. **Web & Mobile terpisah penuh** tanpa lagi mencampur `Platform.OS === "web"` atau `window.alert`.
+2. **Validasi Admin di Web Login**: akun Mahasiswa/Dosen ditolak otomatis jika mencoba masuk ke `ArsipWeb/`.
+3. **Dashboard Admin nyata**: statistik inventaris (total, aktif, kondisi rusak, ber-PDF, distribusi kategori & lokasi/rak).
+4. **Halaman detail arsip khusus**: `ArsipApp/app/arsip/[id].tsx` dan `ArsipWeb/src/pages/DetailArsip.tsx` lengkap dengan aksi PDF.
+5. **Master Kategori/Lokasi & Laporan Rekap**: fitur cetak / export CSV inventaris langsung dari Web Admin.
