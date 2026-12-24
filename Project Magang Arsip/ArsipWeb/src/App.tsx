@@ -8,6 +8,7 @@ import { DetailArsip } from "./pages/DetailArsip";
 import { Laporan } from "./pages/Laporan";
 import { Login } from "./pages/Login";
 import { MasterLokasi } from "./pages/MasterLokasi";
+import { PengajuanArsip } from "./pages/PengajuanArsip";
 import { getVerifiedAdminUser } from "./services/authService";
 import { supabase } from "./services/supabase";
 
@@ -16,6 +17,7 @@ const pageTitles: Record<string, string> = {
   "/arsip": "Data Arsip Inventaris",
   "/master-lokasi": "Master Kategori & Lokasi/Rak",
   "/laporan": "Laporan Rekap Inventaris",
+  "/pengajuan-arsip": "Pengajuan Arsip Mahasiswa",
 };
 
 function AdminShell({ email }: { email?: string }) {
@@ -36,6 +38,7 @@ function AdminShell({ email }: { email?: string }) {
             <Route path="/arsip/:id" element={<DetailArsip />} />
             <Route path="/master-lokasi" element={<MasterLokasi />} />
             <Route path="/laporan" element={<Laporan />} />
+            <Route path="/pengajuan-arsip" element={<PengajuanArsip />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </main>

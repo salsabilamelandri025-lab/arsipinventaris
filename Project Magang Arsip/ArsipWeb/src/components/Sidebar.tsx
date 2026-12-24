@@ -4,12 +4,14 @@ import {
   FileBarChart2,
   FolderKanban,
   LayoutDashboard,
+  ClipboardList,
 } from "lucide-react";
 import { APP_CONFIG } from "../constants/config";
 
 const navItems = [
   { to: "/", label: "Dashboard", icon: LayoutDashboard },
   { to: "/arsip", label: "Data Arsip", icon: Archive },
+  { to: "/pengajuan-arsip", label: "Pengajuan Arsip", icon: ClipboardList },
   { to: "/master-lokasi", label: "Kategori & Lokasi", icon: FolderKanban },
   { to: "/laporan", label: "Laporan Inventaris", icon: FileBarChart2 },
 ];

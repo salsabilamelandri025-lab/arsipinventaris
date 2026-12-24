@@ -46,3 +46,13 @@ app-example
 # generated native folders
 /ios
 /android
+
+# subfolder project
+Project Magang Arsip/ArsipApp/ios/
+Project Magang Arsip/ArsipApp/android/
+.next/
+build/
+
+# env lainnya
+.env.*
+!.env.example

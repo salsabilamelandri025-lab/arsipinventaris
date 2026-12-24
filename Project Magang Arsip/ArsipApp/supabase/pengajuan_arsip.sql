@@ -1,8 +1,4 @@
--- SIPARSIP: pengajuan arsip Mahasiswa (jalankan di Supabase SQL Editor).
--- Diasumsikan tabel public.arsip memiliki kolom yang dipakai service ArsipApp:
--- id (text), judul, kategori, lokasi, nomor_dokumen, tanggal_dokumen,
--- tanggal_diterima, deskripsi, nomor_rak, tanggal_masuk, status_arsip,
--- kondisi_fisik, dan file_pdf.
+
 
 create extension if not exists pgcrypto;
 
